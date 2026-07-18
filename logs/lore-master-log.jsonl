@@ -1,0 +1,1 @@
+{"type":"metadata","schema":"lore-master-log/v0-scaffold","schema_ref":"docs/lore-master-scaffold.md","status":"scaffold","note":"No narration is generated in v1. This file exists so the pipeline has a destination; tiers and gating are defined in the scaffold doc."}

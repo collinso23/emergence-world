@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>emergence-world</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header>
+      <div>
+        <h1>emergence-world</h1>
+        <p class="muted">The operator is the (N+1)th row of the adjacency matrix.</p>
+      </div>
+    </header>
+
+    <section class="layout">
+      <aside class="controls">
+        <div class="button-row">
+          <button id="playPause">Pause</button>
+          <button id="step" class="secondary">Step</button>
+        </div>
+        <div class="button-row" style="margin-top:8px">
+          <button id="resetSeed" class="secondary">Reset seed</button>
+          <input id="seed" type="number" value="20260718" aria-label="Seed">
+        </div>
+
+        <div class="control" style="margin-top:12px">
+          <label for="dragMode">Drag mode</label>
+          <select id="dragMode">
+            <option value="rotate" selected>Rotate view (preserving)</option>
+            <option value="movePoint">Move point (god-hand)</option>
+            <option value="fling">Fling operator (player-hand)</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="simMode">Simulation mode</label>
+          <select id="simMode">
+            <option value="variable">Variable</option>
+            <option value="point" selected>Point</option>
+            <option value="mixed">Mixed</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="speed">Speed <span id="speedOut">1.0</span>x</label>
+          <input id="speed" type="range" min="0.1" max="3" step="0.1" value="1">
+        </div>
+        <div class="control">
+          <label for="zoom">Zoom <span id="zoomOut">1.0</span>x</label>
+          <input id="zoom" type="range" min="0.4" max="3" step="0.1" value="1">
+        </div>
+        <div class="control">
+          <label for="sensitivity">Event sensitivity <span id="sensitivityOut">18</span></label>
+          <input id="sensitivity" type="range" min="1" max="120" step="1" value="18">
+        </div>
+        <div class="control">
+          <label class="lock"><input id="pauseMajor" type="checkbox"> Pause on major event</label>
+          <label class="lock"><input id="explainEvents" type="checkbox" checked> Explain events</label>
+        </div>
+
+        <div class="control" style="margin-top:12px">
+          <label for="preset">Shape preset</label>
+          <select id="preset">
+            <option value="hypercube">Hypercube</option>
+            <option value="polygon">Regular polygon</option>
+            <option value="simplex">Simplex</option>
+            <option value="sphere">Sphere sample</option>
+            <option value="random" selected>Random cloud</option>
+          </select>
+          <label class="lock"><input id="lockPreset" type="checkbox" checked> Lock preset</label>
+        </div>
+        <div class="control">
+          <label for="n">Point count <span id="nOut">12</span></label>
+          <input id="n" type="range" min="3" max="64" value="12">
+          <label class="lock"><input id="lockN" type="checkbox" checked> Lock point count</label>
+        </div>
+        <div class="control">
+          <label for="dim">Dimension <span id="dimOut">3</span></label>
+          <input id="dim" type="range" min="2" max="6" value="3">
+          <label class="lock"><input id="lockDim" type="checkbox" checked> Lock dimension</label>
+        </div>
+        <div class="control">
+          <label for="edgeRule">Edge rule</label>
+          <select id="edgeRule">
+            <option value="fixed">Fixed incidence</option>
+            <option value="threshold" selected>Distance threshold</option>
+            <option value="knn">k nearest neighbors</option>
+            <option value="complete">Complete graph</option>
+          </select>
+          <label class="lock"><input id="lockEdgeRule" type="checkbox" checked> Lock edge rule</label>
+        </div>
+        <div class="control">
+          <label for="tau">Tau threshold <span id="tauOut">1.20</span></label>
+          <input id="tau" type="range" min="0.05" max="6" step="0.01" value="1.2">
+          <label class="lock"><input id="lockTau" type="checkbox"> Lock tau</label>
+        </div>
+        <div class="control">
+          <label for="k">k nearest <span id="kOut">2</span></label>
+          <input id="k" type="range" min="1" max="12" step="1" value="2">
+          <label class="lock"><input id="lockK" type="checkbox"> Lock k</label>
+        </div>
+        <div class="control">
+          <label for="noise">Noise <span id="noiseOut">0.00</span></label>
+          <input id="noise" type="range" min="0" max="1.5" step="0.01" value="0">
+          <label class="lock"><input id="lockNoise" type="checkbox"> Lock noise</label>
+        </div>
+
+        <div class="control" style="margin-top:12px">
+          <label for="minPull">Row min pull <span id="minPullOut">0.20</span></label>
+          <input id="minPull" type="range" min="0.02" max="1" step="0.01" value="0.2">
+        </div>
+        <div class="control">
+          <label for="minShare">Row min share <span id="minShareOut">0.12</span></label>
+          <input id="minShare" type="range" min="0.02" max="0.5" step="0.01" value="0.12">
+        </div>
+
+        <div class="control" style="margin-top:12px">
+          <label class="lock toggle"><input id="toggleR2" type="checkbox"> R2 mass-from-matrix <em>(off = base)</em></label>
+          <label class="lock toggle"><input id="toggleR3" type="checkbox"> R3 alignment currents <em>(off = base)</em></label>
+        </div>
+
+        <div class="button-row" style="margin-top:12px">
+          <button id="copyJsonl" class="secondary">Copy world-log</button>
+          <button id="downloadJsonl" class="secondary">Download world-log</button>
+        </div>
+        <div class="button-row" style="margin-top:8px">
+          <button id="downloadParticleJsonl" class="secondary">Download particle-log</button>
+          <button id="clearEvents" class="secondary">Clear events</button>
+        </div>
+        <p id="exportStatus" class="muted"></p>
+      </aside>
+
+      <section>
+        <div class="panel">
+          <h2>World + operator</h2>
+          <svg id="shapeSvg" viewBox="0 0 680 480" style="touch-action:none" role="img"
+               aria-label="World points, relations, and the operator"></svg>
+          <div id="readout" class="readout"></div>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <h2>Adjacency matrix (world + operator row)</h2>
+          <div id="matrixSummary" class="muted"></div>
+          <div id="matrix" class="matrix-heat-wrap"></div>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <h2>Event timeline</h2>
+          <div id="timeline" class="timeline" aria-label="Recent event intensity"></div>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <h2>Run summary</h2>
+          <div id="runSummary" class="run-summary"></div>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <h2>Event inspector</h2>
+          <div id="inspector" class="event-inspector"></div>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <h2>World-log (relation phases)</h2>
+          <div id="eventLog" class="event-log"></div>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <h2>Particle-log (self-reads — horizon-limited)</h2>
+          <div id="particleLog" class="event-log"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="js/relations.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/operator.js"></script>
+  <script src="js/observe/worldlog.js"></script>
+  <script src="js/observe/particlelog.js"></script>
+  <script src="js/rules/mass-from-matrix.js"></script>
+  <script src="js/rules/alignment.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
